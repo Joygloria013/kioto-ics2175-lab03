@@ -1,80 +1,103 @@
 # ICS 2175 Lab 03 Report
 
-**Name:** Gloria Mwendwa
+**Name:** Joy Gloria Mwendwa
 **Registration Number:** ENB211-0021/2025
 **GitHub:** Joygloria013
 **Fork URL:** https://github.com/Joygloria013/kioto-ics2175-lab03
-**Pull Request URL:** [Insert pull request URL after creating the PR]
+**Pull Request URL:** https://github.com/Kiotolabs/kioto-ics2175-lab03/pull/44
+**Date:** 14 December 2026
 
 ## 1. Objective
 
-The objective of this laboratory was to apply the C programming concepts covered in Weeks 5 to 9. These included variables, constants, data types, type casting, arithmetic operators, selection statements, loops, arrays of calculations, functions, scope and recursion.
+The objective of this laboratory was to practise C programming concepts covered in Weeks 5 to 9. The exercises involved data types, type conversion, arithmetic expressions, selection statements, loops, arrays and functions. The laboratory also helped develop skills in testing programs, using Git and submitting work through GitHub.
 
-The exercises also helped me practise input validation, solving problems using algorithms, compiling programs and checking their outputs.
+## 2. Development Environment
 
-## 2. Environment
+The programs were developed and tested using the following environment:
 
-- **Operating system:** Windows 11 Pro
-- **Development environment:** Ubuntu through Windows Subsystem for Linux (WSL)
-- **Programming language:** C
-- **Compiler:** GCC 15.2.0
-- **Compilation standard:** C11
-- **Editor/terminal:** Linux terminal in WSL
+- Operating system: Windows 11 Pro
+- Development environment: Ubuntu on Windows Subsystem for Linux (WSL)
+- Programming language: C
+- Compiler: GCC 15.2.0
+- C standard: C11
+- Compiler warning flags: `-Wall -Wextra`
 
-I compiled the programs using GCC with the `-Wall` and `-Wextra` options to check for compiler warnings. All seven standalone programs and the functions source file compiled successfully.
+## 3. Work Completed
 
-## 3. One bug or programming challenge I addressed per week (Weeks 5–9)
+### Week 5: Data Types, Casting and Conversion
 
-**Week 5 – Variables, constants, data types and conversion**
+I worked with integer and floating-point data types, type casting, arithmetic operations and input validation. I also completed unit conversion exercises involving agricultural measurements.
 
-One challenge was handling integer division when calculating averages. Integer division removes the decimal part, which can produce an inaccurate average. I used type casting when calculating the real average and used an upward-rounding calculation when determining the number of bags required.
+### Week 6: Operators and Expressions
 
-**Week 6 – Operators and expressions**
+I used arithmetic operators and expressions to calculate seed costs, fertiliser costs, labour costs, VAT and total production costs. I also practised calculating the number of packages and remaining quantities.
 
-One challenge was calculating the total production cost correctly. I calculated seed, fertiliser and labour costs separately, added them to obtain the subtotal, and then calculated VAT as 16% of the subtotal.
+### Week 7: Selection Statements
 
-**Week 7 – Selection statements and switch**
+I used `if`, `else if`, `else` and `switch` statements to implement decision-making. The exercises included a menu-driven program and classification of soil moisture readings using the assigned thresholds.
 
-One challenge was ensuring that the menu accepted both uppercase and lowercase letters. I handled both cases in the switch statement and used the default case to display an error for an invalid choice. I also checked the moisture classification boundaries carefully.
+### Week 8: Loops and Nested Loops
 
-**Week 8 – Loops and accumulators**
+I implemented sentinel-controlled loops, accumulators and nested loops. The rainfall exercise involved calculating the number of valid readings, skipped readings, total rainfall, average rainfall and maximum rainfall. I also completed a table-generation exercise.
 
-One challenge was making sure the rainfall loop stopped when the sentinel value was entered. I used a sentinel-controlled loop and ensured that invalid rainfall readings were skipped without affecting the total, average or maximum.
+### Week 9: Functions
 
-For the nested-loop exercise, I used an outer loop for rows and an inner loop for columns to calculate and display the table values.
+I implemented reusable functions for calculations and other operations. These included plot area, tank volume, averages, value clamping, factorial calculation, season fees, ticket generation and star printing.
 
-**Week 9 – Functions, scope and recursion**
+## 4. Personal Constants Used
 
-One challenge was implementing the functions according to their declarations in `functions.h`. I included the header using the correct include path during compilation. I also used recursion for the factorial function and a static local variable to maintain the ticket sequence between function calls.
+The following values were assigned to my GitHub account and used in the relevant exercises:
 
-## 4. Two tracing questions: how I worked out the answers by hand
+| Constant | Value |
+|---|---:|
+| PLOT_HA | 9.1 |
+| BAG_KG | 45 |
+| SEED_PRICE | 90 |
+| FERT_PRICE | 1500 |
+| LABOUR_RATE | 62.5 |
+| PACK_KG | 12 |
+| T_DRY | 20 |
+| T_LOW | 35 |
+| T_ADEQ | 59 |
+| TEMP_MIN | 29 |
+| Menu letters | M / N / W |
+| SENTINEL | -6 |
+| CAP_MM | 140 |
+| WET_MM | 10 |
+| GRID_K | 9 |
+| TICKET_START | 570 |
+| TICKET_STEP | 8 |
+| FEE_BASE | 600 |
+| FEE_HA | 150 |
 
-**Question 1 – Answer: 21**
+## 5. Tracing Questions
 
-I followed the statements in their given order:
+The answers submitted for the tracing questions were:
 
-1. The initial value of `x` was 6.
-2. I added 5, giving 11.
-3. I multiplied the result by 2, giving 22.
-4. I subtracted the remainder when 22 was divided by 3. The remainder is 1.
-5. Therefore, the final value was 22 − 1 = **21**.
+| Question | Answer |
+|---|---|
+| Q1 | 21 |
+| Q2 | 15 |
+| Q3 | Adequate |
+| Q4 | 96 |
+| Q5 | 33 |
 
-**Question 3 – Answer: Adequate**
+## 6. Testing and Verification
 
-I used the moisture reading of 58 and compared it with my personal thresholds:
+I compiled and tested the eight C programs using GCC with the C11 standard and the warning flags `-Wall -Wextra`.
 
-- Dry threshold = 20
-- Low threshold = 35
-- Adequate threshold = 59
+The programs compiled successfully without compiler warnings. I also tested the programs using sample inputs and checked their outputs against the expected results.
 
-Since 58 is greater than or equal to 35 but less than 59, the correct classification is **Adequate**.
+The public laboratory autograder reported a score of **100/100**. The submission process and identity requirements were also satisfied, including the required student commits.
 
-## 5. Reflection
+## 7. Challenges and Lessons Learnt
 
-The laboratory helped me understand how C programming concepts can be applied to practical agricultural and engineering calculations. I found input validation, loops and the use of functions important because they make programs more reliable and organised.
+One of the challenges was ensuring that each program used the correct personal constants and produced the expected output. I addressed this by checking the task instructions, compiling the programs and testing them with sample inputs.
 
-The most challenging part was ensuring that each program followed the required input and output format and used the correct personal constants. I also learnt the importance of checking compiler warnings and testing programs before submission.
+I also learnt the importance of using functions to organise code, validating user input and using loops appropriately. Working with Git and GitHub improved my understanding of branches, commits, pushing changes and submitting a pull request.
 
-In future, I would begin testing each exercise immediately after writing it instead of waiting until several exercises are complete. I would also make regular Git commits so that my progress is properly recorded and easier to track.
+## 8. Conclusion
 
-Overall, this laboratory improved my problem-solving skills, understanding of C programming and confidence in using the terminal and Git for programming assignments.
+This laboratory improved my understanding of fundamental C programming concepts. I gained practical experience in data handling, calculations, decision-making, loops and functions. I also improved my ability to compile, test and submit programming work using Git and GitHub.
+
+**Pull Request:** https://github.com/Kiotolabs/kioto-ics2175-lab03/pull/44
