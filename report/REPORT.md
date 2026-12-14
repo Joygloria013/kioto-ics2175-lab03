@@ -1,103 +1,111 @@
 # ICS 2175 Lab 03 Report
 
-**Name:** Joy Gloria Mwendwa
-**Registration Number:** ENB211-0021/2025
-**GitHub:** Joygloria013
+**Name / Reg / GitHub:** Joy Gloria Mwendwa / ENB211-0021/2025 / Joygloria013
+
 **Fork URL:** https://github.com/Joygloria013/kioto-ics2175-lab03
+
 **Pull Request URL:** https://github.com/Kiotolabs/kioto-ics2175-lab03/pull/44
-**Date:** 14 December 2026
 
 ## 1. Objective
 
-The objective of this laboratory was to practise C programming concepts covered in Weeks 5 to 9. The exercises involved data types, type conversion, arithmetic expressions, selection statements, loops, arrays and functions. The laboratory also helped develop skills in testing programs, using Git and submitting work through GitHub.
+The objective of this laboratory was to practise C programming concepts covered in Weeks 5 to 9. These included variables, constants, data types, type conversion, operators, selection statements, loops and functions. The laboratory also aimed to improve my problem-solving, debugging and program-testing skills.
 
-## 2. Development Environment
+## 2. Environment
 
-The programs were developed and tested using the following environment:
+The laboratory programs were developed and tested using:
 
-- Operating system: Windows 11 Pro
-- Development environment: Ubuntu on Windows Subsystem for Linux (WSL)
-- Programming language: C
-- Compiler: GCC 15.2.0
-- C standard: C11
-- Compiler warning flags: `-Wall -Wextra`
+- Operating system: Windows 11 Pro.
+- Development environment: Ubuntu on Windows Subsystem for Linux (WSL).
+- Programming language: C.
+- Compiler: GCC 15.2.0.
+- C standard: C11.
+- Compiler options: `-Wall -Wextra`.
 
-## 3. Work Completed
+## 3. One Bug I Hit per Week (Weeks 5–9)
 
-### Week 5: Data Types, Casting and Conversion
+**Week 5 – Variables, Data Types and Conversion**
 
-I worked with integer and floating-point data types, type casting, arithmetic operations and input validation. I also completed unit conversion exercises involving agricultural measurements.
+What I saw: The average calculation could produce an incorrect decimal result.
 
-### Week 6: Operators and Expressions
+Why it happened: Integer division was performed before the result was stored in a floating-point variable.
 
-I used arithmetic operators and expressions to calculate seed costs, fertiliser costs, labour costs, VAT and total production costs. I also practised calculating the number of packages and remaining quantities.
+How I fixed it: I used an explicit `(double)` cast before division to retain the decimal part of the result.
 
-### Week 7: Selection Statements
+**Week 6 – Operators and Expressions**
 
-I used `if`, `else if`, `else` and `switch` statements to implement decision-making. The exercises included a menu-driven program and classification of soil moisture readings using the assigned thresholds.
+What I saw: The total production cost could be calculated incorrectly.
 
-### Week 8: Loops and Nested Loops
+Why it happened: The arithmetic operations and cost components were not being combined correctly.
 
-I implemented sentinel-controlled loops, accumulators and nested loops. The rainfall exercise involved calculating the number of valid readings, skipped readings, total rainfall, average rainfall and maximum rainfall. I also completed a table-generation exercise.
+How I fixed it: I calculated the seed, fertiliser and labour costs separately, accumulated the subtotal using `+=`, and calculated VAT as 16% of the subtotal.
 
-### Week 9: Functions
+**Week 7 – Selection Statements**
 
-I implemented reusable functions for calculations and other operations. These included plot area, tank volume, averages, value clamping, factorial calculation, season fees, ticket generation and star printing.
+What I saw: Some soil moisture readings could be placed in the wrong classification category.
 
-## 4. Personal Constants Used
+Why it happened: The conditions did not correctly handle the threshold boundaries.
 
-The following values were assigned to my GitHub account and used in the relevant exercises:
+How I fixed it: I arranged the `if-else if` conditions in the correct order and checked values at, below and above each threshold. I also used `break` statements in the menu's `switch` cases.
 
-| Constant | Value |
-|---|---:|
-| PLOT_HA | 9.1 |
-| BAG_KG | 45 |
-| SEED_PRICE | 90 |
-| FERT_PRICE | 1500 |
-| LABOUR_RATE | 62.5 |
-| PACK_KG | 12 |
-| T_DRY | 20 |
-| T_LOW | 35 |
-| T_ADEQ | 59 |
-| TEMP_MIN | 29 |
-| Menu letters | M / N / W |
-| SENTINEL | -6 |
-| CAP_MM | 140 |
-| WET_MM | 10 |
-| GRID_K | 9 |
-| TICKET_START | 570 |
-| TICKET_STEP | 8 |
-| FEE_BASE | 600 |
-| FEE_HA | 150 |
+**Week 8 – Loops and Repetition**
 
-## 5. Tracing Questions
+What I saw: Rainfall calculations could include invalid readings or produce an incorrect average.
 
-The answers submitted for the tracing questions were:
+Why it happened: Invalid readings and the sentinel value were not being handled correctly.
 
-| Question | Answer |
-|---|---|
-| Q1 | 21 |
-| Q2 | 15 |
-| Q3 | Adequate |
-| Q4 | 96 |
-| Q5 | 33 |
+How I fixed it: I checked the sentinel before processing a reading, skipped values outside the valid range, and used separate counters and accumulators. I also checked that the valid reading count was greater than zero before calculating the average.
 
-## 6. Testing and Verification
+**Week 9 – Functions**
 
-I compiled and tested the eight C programs using GCC with the C11 standard and the warning flags `-Wall -Wextra`.
+What I saw: Repeated function calls could produce incorrect ticket numbers if the previous value was not retained.
 
-The programs compiled successfully without compiler warnings. I also tested the programs using sample inputs and checked their outputs against the expected results.
+Why it happened: A normal local variable does not preserve its value between function calls.
 
-The public laboratory autograder reported a score of **100/100**. The submission process and identity requirements were also satisfied, including the required student commits.
+How I fixed it: I used a `static` local variable in the ticket-generation function so that its value was retained between calls. I also checked the recursive factorial function's base case.
 
-## 7. Challenges and Lessons Learnt
+## 4. Two Tracing Questions: How I Worked Out the Answers by Hand
 
-One of the challenges was ensuring that each program used the correct personal constants and produced the expected output. I addressed this by checking the task instructions, compiling the programs and testing them with sample inputs.
+**Question 1 – Week 6**
 
-I also learnt the importance of using functions to organise code, validating user input and using loops appropriately. Working with Git and GitHub improved my understanding of branches, commits, pushing changes and submitting a pull request.
+```c
+int x = 6;
+x += 5;
+x *= 2;
+x -= x % 3;
+printf("%d", x);
+```
 
-## 8. Conclusion
+Working:
 
-This laboratory improved my understanding of fundamental C programming concepts. I gained practical experience in data handling, calculations, decision-making, loops and functions. I also improved my ability to compile, test and submit programming work using Git and GitHub.
+- Initial value: `x = 6`
+- `x += 5`: \(6 + 5 = 11\)
+- `x *= 2`: \(11 \times 2 = 22\)
+- `x -= x % 3`: \(22 \% 3 = 1\)
+- Therefore, \(22 - 1 = 21\).
 
-**Pull Request:** https://github.com/Kiotolabs/kioto-ics2175-lab03/pull/44
+Final answer: **21**
+
+**Question 2 – Week 6**
+
+```c
+int r = 19 + 4 * 10 % 5 - 27 / 6;
+printf("%d", r);
+```
+
+Working:
+
+- Multiplication: \(4 \times 10 = 40\)
+- Remainder: \(40 \% 5 = 0\)
+- Integer division: \(27 / 6 = 4\)
+- Substitute the results: \(19 + 0 - 4\)
+- Final calculation: \(19 - 4 = 15\).
+
+Final answer: **15**
+
+## 5. Reflection
+
+The laboratory improved my understanding of C programming and how programming concepts are applied to practical problems. I gained experience working with data types, calculations, selection statements, loops and functions.
+
+I also learnt the importance of checking input, testing boundary values, identifying programming errors and correcting them. Using Git and GitHub improved my understanding of version control, commits, branches and pull requests.
+
+In future, I would spend more time tracing expressions by hand and testing programs with normal, boundary and invalid inputs before submission. This would help me identify errors earlier and produce more reliable programs.
